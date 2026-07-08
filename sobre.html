@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sobre o Autor — Quanta</title>
+<meta name="description" content="Sobre o autor do projeto Quanta, contato e espaço para sugestões.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">
+        <span class="orbita"></span>
+        <span class="eletron"></span>
+        <span class="hbar">ℏ</span>
+      </span>
+      Quanta
+    </a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Início</a></li>
+      <li><a href="cientistas.html">Cientistas</a></li>
+      <li><a href="equacoes.html">Equações</a></li>
+      <li><a class="ativo" href="sobre.html">Sobre o Autor</a></li>
+    </ul>
+  </div>
+</header>
+
+<script>
+  (function () {
+    var botaoMenu = document.getElementById('menu-toggle');
+    var listaNav = document.getElementById('nav-links');
+    if (!botaoMenu || !listaNav) return;
+    botaoMenu.addEventListener('click', function () {
+      var aberto = listaNav.classList.toggle('aberto');
+      botaoMenu.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+    });
+    listaNav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        listaNav.classList.remove('aberto');
+        botaoMenu.setAttribute('aria-expanded', 'false');
+      });
+    });
+  })();
+</script>
+
+<main>
+  <section class="hero" style="padding-bottom:50px;">
+    <div class="container">
+      <p class="eyebrow">Quem assina este arquivo</p>
+      <h1 style="max-width:20ch;">Sobre o Autor</h1>
+      <p class="lead">Professor, pesquisador e responsável pelo projeto Quanta.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0;">
+    <div class="container">
+      <div class="autor-wrap">
+        <div class="autor-foto-wrap reveal">
+          <img src="autor-foto.jpg" alt="Retrato de Robert Simão, autor do projeto Quanta">
+        </div>
+
+        <div class="autor-info reveal">
+          <span class="campo">Professor de Física, Matemática, Programação e Robótica — SEED</span>
+          <h2>Robert Simão</h2>
+
+          <ul class="autor-lista">
+            <li>
+              <strong>Mestre em Ensino de Ciências Naturais</strong> — Universidade Tecnológica Federal do Paraná (UTFPR), Programa de Pós-Graduação em Ensino de Ciências Humanas, Sociais e da Natureza (PPGEN).
+            </li>
+            <li>
+              <strong>Especialista em Educação Matemática e Ciências</strong> — Universidade Tecnológica Federal do Paraná (UTFPR).
+            </li>
+            <li>
+              <strong>Licenciatura em Ciências Naturais e Matemática — Física</strong> — Universidade Federal de Mato Grosso (UFMT).
+            </li>
+            <li>
+              Membro do <strong>STEM Education Research Group</strong> da UTFPR, liderado pelo pesquisador Dr. Paulo Sérgio de Camargo Filho, onde contribuiu com pesquisas sobre aplicações no campo da Acústica, investigando Modelagem Matemática e Análise Física Experimental de Modos Vibracionais em Placas Elásticas, com foco na expansão da Teoria de Kirchhoff-Love para Figuras de Chladni em Geometrias Quadradas com Condições de Contorno Reais.
+            </li>
+            <li>
+              Professor de <strong>Física, Matemática, Programação e Robótica</strong> pela SEED.
+            </li>
+            <li>
+              Experiência com <strong>linguagem de programação, Machine Learning e Data Science com Python</strong>.
+            </li>
+          </ul>
+
+          <div class="autor-contato">
+            <a class="btn" href="mailto:srobert@escola.pr.gov.br">srobert@escola.pr.gov.br</a>
+            <a class="btn secundario" href="http://lattes.cnpq.br/6334683551516624" target="_blank" rel="noopener">Currículo Lattes →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="linha-topo" id="contato">
+    <div class="container">
+      <div class="contato-wrap">
+        <div class="reveal">
+          <h2 class="titulo-secao">Fale com a gente</h2>
+          <p class="subtitulo-secao">Ficou com alguma dúvida sobre Física Quântica, encontrou algo para corrigir, ou quer sugerir um cientista, uma equação ou um tema para o site? Escreva abaixo.</p>
+        </div>
+        <form id="form-contato" class="form-grid reveal"
+              action="https://formspree.io/f/xnjkyayk"
+              method="POST">
+          <div>
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" name="Nome" required>
+          </div>
+          <div>
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="E-mail" required>
+          </div>
+          <div>
+            <label for="mensagem">Mensagem</label>
+            <textarea id="mensagem" name="Mensagem" placeholder="Escreva sua dúvida ou comentário aqui..."></textarea>
+          </div>
+          <div>
+            <label for="sugestao">Sugestão (novo cientista, equação ou tema)</label>
+            <textarea id="sugestao" name="Sugestão" placeholder="Ex.: vocês poderiam incluir Marie Curie ou a equação de Klein-Gordon..."></textarea>
+          </div>
+          <input type="hidden" name="_subject" value="Novo contato — Site Quanta">
+          <button type="submit" class="btn">Enviar</button>
+          <p class="form-msg" id="form-msg">Obrigado! Sua mensagem foi enviada.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>Quanta · Um arquivo educativo sobre Física Quântica</p>
+    <p class="creditos">Desenvolvido por <strong>Robert Simão</strong></p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

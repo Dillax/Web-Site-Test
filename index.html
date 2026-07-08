@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quanta — Uma introdução à Física Quântica</title>
+<meta name="description" content="Um guia visual sobre Física Quântica: conceitos, cientistas, equações e suas deduções.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">
+        <span class="orbita"></span>
+        <span class="eletron"></span>
+        <span class="hbar">ℏ</span>
+      </span>
+      Quanta
+    </a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a class="ativo" href="index.html">Início</a></li>
+      <li><a href="cientistas.html">Cientistas</a></li>
+      <li><a href="equacoes.html">Equações</a></li>
+      <li><a href="sobre.html">Sobre o Autor</a></li>
+    </ul>
+  </div>
+</header>
+
+<script>
+  (function () {
+    var botaoMenu = document.getElementById('menu-toggle');
+    var listaNav = document.getElementById('nav-links');
+    if (!botaoMenu || !listaNav) return;
+    botaoMenu.addEventListener('click', function () {
+      var aberto = listaNav.classList.toggle('aberto');
+      botaoMenu.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+    });
+    listaNav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        listaNav.classList.remove('aberto');
+        botaoMenu.setAttribute('aria-expanded', 'false');
+      });
+    });
+  })();
+</script>
+
+<main>
+  <section class="hero">
+    <div class="equation-field" aria-hidden="true">
+      <span class="eq eq-1">iℏ ∂Ψ/∂t = ĤΨ</span>
+      <span class="eq eq-2 violeta">ΔxΔp ≥ ℏ/2</span>
+      <span class="eq eq-3">E = hf</span>
+      <span class="eq eq-4 violeta">λ = h/p</span>
+      <span class="eq eq-5">|ψ⟩ = α|0⟩ + β|1⟩</span>
+      <span class="eq eq-6">−ℏ²/2m ψ″ + Vψ = Eψ</span>
+      <span class="eq eq-7 violeta">Eₙ = n²π²ℏ² / 2mL²</span>
+      <span class="eq eq-8">⟨x|ψ⟩ = ψ(x)</span>
+      <span class="eq eq-9 violeta">p = γmv</span>
+      <span class="eq eq-10">ω = 2πf</span>
+    </div>
+    <div class="container">
+      <p class="eyebrow">Um guia visual</p>
+      <h1>O mundo onde a <span class="grad">probabilidade</span> substitui a certeza.</h1>
+      <p class="lead">A Física Quântica descreve o comportamento da matéria e da energia nas menores escalas do universo — onde partículas se comportam como ondas, estados se sobrepõem e observar um sistema muda o próprio sistema. Este site é um convite para entender essas ideias, seus criadores e a matemática por trás delas.</p>
+      <a class="btn" href="cientistas.html">Conhecer os cientistas →</a>
+    </div>
+  </section>
+
+  <section class="linha-topo">
+    <div class="container">
+      <h2 class="titulo-secao reveal">O que é Física Quântica?</h2>
+      <p class="subtitulo-secao reveal">No início do século XX, físicos perceberam que as leis da mecânica clássica — que explicam bem o movimento de planetas e bolas de futebol — falhavam completamente ao descrever elétrons, fótons e átomos. Nasceu então a mecânica quântica: uma teoria que troca trajetórias definidas por ondas de probabilidade, e que hoje sustenta desde o laser e o transistor até a ressonância magnética e a computação quântica.</p>
+
+      <div class="grid-conceitos">
+        <div class="card reveal">
+          <span class="num">01</span>
+          <h3>Dualidade onda-partícula</h3>
+          <p>Elétrons e fótons se comportam ora como ondas, ora como partículas, dependendo de como são observados. O experimento da dupla fenda é a demonstração mais famosa desse comportamento.</p>
+          <div class="eq-inline">λ = h / p</div>
+        </div>
+        <div class="card reveal">
+          <span class="num">02</span>
+          <h3>Superposição</h3>
+          <p>Antes de ser medido, um sistema quântico pode existir em múltiplos estados simultaneamente. É o princípio por trás do famoso experimento mental do "gato de Schrödinger".</p>
+          <div class="eq-inline">|ψ⟩ = α|0⟩ + β|1⟩</div>
+        </div>
+        <div class="card reveal">
+          <span class="num">03</span>
+          <h3>Princípio da incerteza</h3>
+          <p>Formulado por Heisenberg, estabelece que não é possível conhecer simultaneamente, com precisão arbitrária, a posição e o momento de uma partícula.</p>
+          <div class="eq-inline">ΔxΔp ≥ ℏ/2</div>
+        </div>
+        <div class="card reveal">
+          <span class="num">04</span>
+          <h3>Entrelaçamento</h3>
+          <p>Duas partículas podem ficar correlacionadas de tal forma que o estado de uma determina instantaneamente o estado da outra, mesmo a grandes distâncias — o que Einstein chamou de "ação fantasmagórica à distância".</p>
+          <div class="eq-inline">|Φ⁺⟩ = (|00⟩ + |11⟩) / √2</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco-destaque reveal">
+    <div class="container">
+      <blockquote>
+        "Se você acha que entende mecânica quântica, você não entende mecânica quântica."
+        <cite>Richard Feynman, físico</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 class="titulo-secao reveal">O que você vai encontrar aqui</h2>
+      <p class="subtitulo-secao reveal">Nas próximas páginas, conheça os cientistas que construíram a teoria quântica peça por peça, acompanhe vídeos selecionados sobre o tema e veja, passo a passo, como as equações fundamentais da área são deduzidas.</p>
+      <a class="btn secundario reveal" href="equacoes.html">Ver as deduções →</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>Quanta · Um arquivo educativo sobre Física Quântica</p>
+    <p class="creditos">Desenvolvido por <strong>Robert Simão</strong></p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

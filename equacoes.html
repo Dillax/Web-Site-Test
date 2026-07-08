@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Equações — Quanta</title>
+<meta name="description" content="Demonstração e dedução passo a passo das equações fundamentais da Física Quântica.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+  };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">
+        <span class="orbita"></span>
+        <span class="eletron"></span>
+        <span class="hbar">ℏ</span>
+      </span>
+      Quanta
+    </a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Início</a></li>
+      <li><a href="cientistas.html">Cientistas</a></li>
+      <li><a class="ativo" href="equacoes.html">Equações</a></li>
+      <li><a href="sobre.html">Sobre o Autor</a></li>
+    </ul>
+  </div>
+</header>
+
+<script>
+  (function () {
+    var botaoMenu = document.getElementById('menu-toggle');
+    var listaNav = document.getElementById('nav-links');
+    if (!botaoMenu || !listaNav) return;
+    botaoMenu.addEventListener('click', function () {
+      var aberto = listaNav.classList.toggle('aberto');
+      botaoMenu.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+    });
+    listaNav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        listaNav.classList.remove('aberto');
+        botaoMenu.setAttribute('aria-expanded', 'false');
+      });
+    });
+  })();
+</script>
+
+<main>
+  <section class="hero" style="padding-bottom:50px;">
+    <div class="equation-field" aria-hidden="true">
+      <span class="eq eq-1">∂²ψ/∂x²</span>
+      <span class="eq eq-3 violeta">∫ψ*ψ dx = 1</span>
+      <span class="eq eq-5">Eₙ = n²π²ℏ²/2mL²</span>
+      <span class="eq eq-7 violeta">p̂ = −iℏ d/dx</span>
+      <span class="eq eq-9">k = √(2mE)/ℏ</span>
+    </div>
+    <div class="container">
+      <p class="eyebrow">Passo a passo</p>
+      <h1 style="max-width:22ch;">Demonstração e dedução das equações fundamentais.</h1>
+      <p class="lead">Seis resultados centrais da Física Quântica, deduzidos a partir de princípios físicos básicos. Toque em cada card para expandir a dedução completa.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+
+      <div class="deducao reveal">
+        <button class="deducao-cabecalho">
+          <span class="titulo"><span class="indice">01</span><h3>Quantização de Planck</h3></span>
+          <span class="resultado">E = nhf</span>
+          <span class="icone"></span>
+        </button>
+        <div class="deducao-corpo">
+          <div class="deducao-conteudo">
+            <p>No fim do século XIX, a teoria clássica (lei de Rayleigh-Jeans) previa que um corpo negro deveria emitir energia infinita em altas frequências — a chamada "catástrofe do ultravioleta". Isso contradizia completamente as observações experimentais.</p>
+            <p class="passo">Postulado de Planck</p>
+            <p>Em 1900, Planck propôs que os osciladores responsáveis pela radiação térmica só podem assumir valores discretos de energia, múltiplos inteiros de uma unidade fundamental:</p>
+            <p>\[ E_n = nhf, \quad n = 0, 1, 2, 3, \dots \]</p>
+            <p>onde \(h\) é a constante de Planck e \(f\) é a frequência do oscilador. Combinando essa hipótese com a estatística de Boltzmann para a distribuição de energia, Planck chegou à densidade espectral de energia:</p>
+            <p>\[ u(f,T) = \frac{8\pi h f^3}{c^3} \cdot \frac{1}{e^{hf/kT} - 1} \]</p>
+            <p>Essa expressão reproduz perfeitamente o espectro observado do corpo negro, eliminando a divergência da teoria clássica e marcando o nascimento da física quântica.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="deducao reveal">
+        <button class="deducao-cabecalho">
+          <span class="titulo"><span class="indice">02</span><h3>Efeito fotoelétrico</h3></span>
+          <span class="resultado">E<sub>k</sub> = hf − φ</span>
+          <span class="icone"></span>
+        </button>
+        <div class="deducao-corpo">
+          <div class="deducao-conteudo">
+            <p>Quando luz incide sobre uma superfície metálica, elétrons podem ser ejetados. A física clássica previa que a energia desses elétrons deveria depender da intensidade da luz — mas os experimentos mostravam o contrário.</p>
+            <p class="passo">Hipótese do fóton</p>
+            <p>Einstein propôs, em 1905, que a luz é composta de pacotes discretos de energia — fótons — cada um com energia:</p>
+            <p>\[ E = hf \]</p>
+            <p class="passo">Conservação de energia</p>
+            <p>Parte dessa energia é usada para arrancar o elétron do metal (função trabalho \(\varphi\)) e o restante se converte em energia cinética do elétron ejetado:</p>
+            <p>\[ E_k^{\text{máx}} = hf - \varphi \]</p>
+            <p>Essa equação explica por que existe uma frequência mínima (de corte) abaixo da qual nenhum elétron é ejetado — não importa quão intensa seja a luz —, algo inexplicável pela teoria ondulatória clássica.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="deducao reveal">
+        <button class="deducao-cabecalho">
+          <span class="titulo"><span class="indice">03</span><h3>Comprimento de onda de de Broglie</h3></span>
+          <span class="resultado">λ = h / p</span>
+          <span class="icone"></span>
+        </button>
+        <div class="deducao-corpo">
+          <div class="deducao-conteudo">
+            <p>De Broglie se perguntou: se a luz (uma onda) pode se comportar como partícula, poderia a matéria (partículas) também se comportar como onda?</p>
+            <p class="passo">Ponto de partida: o fóton</p>
+            <p>Para um fóton, valem simultaneamente a relação de Planck e a relação relativística energia-momento (com massa de repouso nula):</p>
+            <p>\[ E = hf \qquad \text{e} \qquad E = pc \]</p>
+            <p class="passo">Igualando as duas expressões</p>
+            <p>Usando \(f = c/\lambda\):</p>
+            <p>\[ hf = pc \;\Rightarrow\; h\frac{c}{\lambda} = pc \;\Rightarrow\; p = \frac{h}{\lambda} \]</p>
+            <p>Isolando o comprimento de onda:</p>
+            <p>\[ \lambda = \frac{h}{p} \]</p>
+            <p>De Broglie propôs, em 1924, estender essa mesma relação a qualquer partícula com massa — não apenas fótons. Três anos depois, o experimento de Davisson-Germer confirmou experimentalmente que elétrons de fato produzem padrões de difração, validando a hipótese.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="deducao reveal">
+        <button class="deducao-cabecalho">
+          <span class="titulo"><span class="indice">04</span><h3>Princípio da incerteza de Heisenberg</h3></span>
+          <span class="resultado">ΔxΔp ≥ ℏ/2</span>
+          <span class="icone"></span>
+        </button>
+        <div class="deducao-corpo">
+          <div class="deducao-conteudo">
+            <p>Uma partícula localizada no espaço não pode ser descrita por uma única onda plana (que se estende infinitamente); ela precisa ser representada por um <em>pacote de onda</em> — a soma de várias ondas planas com diferentes números de onda \(k\).</p>
+            <p class="passo">Análise de Fourier</p>
+            <p>A teoria de Fourier mostra que, quanto mais localizado for um pacote de onda no espaço (menor \(\Delta x\)), maior precisa ser a faixa de números de onda necessária para construí-lo (maior \(\Delta k\)). Essa relação de compromisso é dada por:</p>
+            <p>\[ \Delta x \cdot \Delta k \geq \frac{1}{2} \]</p>
+            <p class="passo">Relação de de Broglie</p>
+            <p>Como o momento de uma partícula se relaciona ao número de onda por \(p = \hbar k\), temos \(\Delta p = \hbar \Delta k\). Substituindo:</p>
+            <p>\[ \Delta x \cdot \Delta p \geq \frac{\hbar}{2} \]</p>
+            <p>Essa é a formulação matemática do princípio da incerteza: não existe limite tecnológico envolvido — é uma propriedade fundamental da natureza ondulatória da matéria.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="deducao reveal">
+        <button class="deducao-cabecalho">
+          <span class="titulo"><span class="indice">05</span><h3>Equação de Schrödinger (independente do tempo)</h3></span>
+          <span class="resultado">−ℏ²/2m ψ″ + Vψ = Eψ</span>
+          <span class="icone"></span>
+        </button>
+        <div class="deducao-corpo">
+          <div class="deducao-conteudo">
+            <p>Schrödinger buscava uma equação de onda que descrevesse a evolução de uma partícula quântica, partindo da energia total do sistema.</p>
+            <p class="passo">Energia clássica</p>
+            <p>Para uma partícula de massa \(m\) sob potencial \(V(x)\), a energia total clássica é:</p>
+            <p>\[ E = \frac{p^2}{2m} + V(x) \]</p>
+            <p class="passo">Operador de momento</p>
+            <p>Em mecânica quântica, o momento é representado pelo operador \(\hat{p} = -i\hbar \dfrac{d}{dx}\). Substituindo \(p\) por \(\hat{p}\) e aplicando o resultado à função de onda \(\psi(x)\):</p>
+            <p>\[ \left[ \frac{\hat{p}^2}{2m} + V(x) \right]\psi(x) = E\,\psi(x) \]</p>
+            <p class="passo">Equação de Schrödinger independente do tempo</p>
+            <p>Como \(\hat{p}^2 = -\hbar^2 \dfrac{d^2}{dx^2}\), obtemos a forma final:</p>
+            <p>\[ -\frac{\hbar^2}{2m}\frac{d^2\psi}{dx^2} + V(x)\psi(x) = E\,\psi(x) \]</p>
+            <p>Essa é a equação central da mecânica quântica não relativística: resolvê-la para um dado potencial \(V(x)\) revela quais energias e formas de onda são permitidas ao sistema.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="deducao reveal">
+        <button class="deducao-cabecalho">
+          <span class="titulo"><span class="indice">06</span><h3>Partícula numa caixa (poço infinito)</h3></span>
+          <span class="resultado">Eₙ = n²π²ℏ² / 2mL²</span>
+          <span class="icone"></span>
+        </button>
+        <div class="deducao-corpo">
+          <div class="deducao-conteudo">
+            <p>Um dos exemplos mais simples e didáticos da equação de Schrödinger é resolver o caso de uma partícula confinada entre duas paredes infinitamente altas, separadas por uma distância \(L\).</p>
+            <p class="passo">Dentro do poço (V = 0)</p>
+            <p>A equação de Schrödinger se reduz a:</p>
+            <p>\[ -\frac{\hbar^2}{2m}\frac{d^2\psi}{dx^2} = E\psi \;\;\Longrightarrow\;\; \psi'' + k^2\psi = 0, \quad k^2 = \frac{2mE}{\hbar^2} \]</p>
+            <p>cuja solução geral é \( \psi(x) = A\sin(kx) + B\cos(kx) \).</p>
+            <p class="passo">Condições de contorno</p>
+            <p>Como as paredes são infinitas, a função de onda deve se anular em \(x=0\) e \(x=L\):</p>
+            <p>\[ \psi(0) = 0 \Rightarrow B = 0 \qquad \psi(L) = 0 \Rightarrow \sin(kL) = 0 \Rightarrow kL = n\pi \]</p>
+            <p class="passo">Energias permitidas</p>
+            <p>Isolando \(k_n = n\pi/L\) e substituindo em \(E = \hbar^2k^2/2m\):</p>
+            <p>\[ E_n = \frac{n^2\pi^2\hbar^2}{2mL^2}, \quad n = 1, 2, 3, \dots \]</p>
+            <p>O resultado mostra que a energia da partícula é quantizada — só certos valores discretos são permitidos — e que ela nunca pode ter energia zero, uma consequência direta do princípio da incerteza.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>Quanta · Um arquivo educativo sobre Física Quântica</p>
+    <p class="creditos">Desenvolvido por <strong>Robert Simão</strong></p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

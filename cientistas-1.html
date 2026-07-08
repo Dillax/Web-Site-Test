@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cientistas — Quanta</title>
+<meta name="description" content="Os físicos que construíram a teoria quântica, de Planck a Feynman.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">
+        <span class="orbita"></span>
+        <span class="eletron"></span>
+        <span class="hbar">ℏ</span>
+      </span>
+      Quanta
+    </a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Início</a></li>
+      <li><a class="ativo" href="cientistas.html">Cientistas</a></li>
+      <li><a href="equacoes.html">Equações</a></li>
+      <li><a href="sobre.html">Sobre o Autor</a></li>
+    </ul>
+  </div>
+</header>
+
+<script>
+  (function () {
+    var botaoMenu = document.getElementById('menu-toggle');
+    var listaNav = document.getElementById('nav-links');
+    if (!botaoMenu || !listaNav) return;
+    botaoMenu.addEventListener('click', function () {
+      var aberto = listaNav.classList.toggle('aberto');
+      botaoMenu.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+    });
+    listaNav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        listaNav.classList.remove('aberto');
+        botaoMenu.setAttribute('aria-expanded', 'false');
+      });
+    });
+  })();
+</script>
+
+<main>
+  <section class="hero" style="padding-bottom:50px;">
+    <div class="equation-field" aria-hidden="true">
+      <span class="eq eq-1">E = hf</span>
+      <span class="eq eq-2 violeta">λ = h/p</span>
+      <span class="eq eq-4">ΔxΔp ≥ ℏ/2</span>
+      <span class="eq eq-6 violeta">iℏ ∂Ψ/∂t = ĤΨ</span>
+      <span class="eq eq-8">Eₙ = −13.6/n² eV</span>
+    </div>
+    <div class="container">
+      <p class="eyebrow">8 trajetórias</p>
+      <h1 style="max-width:20ch;">As mentes que construíram a teoria quântica.</h1>
+      <p class="lead">De Planck, que primeiro propôs que a energia é quantizada, a Feynman, que reescreveu a eletrodinâmica em diagramas: conheça os físicos por trás das equações mais importantes do século XX.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="galeria">
+
+        <article class="cartao reveal">
+          <div class="foto-wrap">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Max_Planck_(1858-1947).jpg" alt="Retrato de Max Planck" loading="lazy">
+            <span class="aba">1900</span>
+          </div>
+          <div class="corpo">
+            <span class="campo">Radiação de corpo negro</span>
+            <h3>Max Planck</h3>
+            <p class="anos">1858 – 1947</p>
+            <p class="desc">Ao tentar explicar o espectro da radiação térmica, propôs que a energia é emitida em pacotes discretos — os "quanta" — e não de forma contínua. Essa ideia, inicialmente vista como um artifício matemático, deu origem a toda a física quântica. Recebeu o Nobel de Física em 1918.</p>
+          </div>
+        </article>
+
+        <article class="cartao reveal">
+          <div class="foto-wrap">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Albert_Einstein_Head.jpg" alt="Retrato de Albert Einstein" loading="lazy">
+            <span class="aba">1905</span>
+          </div>
+          <div class="corpo">
+            <span class="campo">Efeito fotoelétrico</span>
+            <h3>Albert Einstein</h3>
+            <p class="anos">1879 – 1955</p>
+            <p class="desc">Explicou o efeito fotoelétrico ao propor que a luz também se comporta como partículas — os fótons — cada um carregando energia proporcional à sua frequência. Esse trabalho, e não a relatividade, foi o que lhe rendeu o Nobel de 1921, e é considerado um dos pilares da mecânica quântica.</p>
+          </div>
+        </article>
+
+        <article class="cartao reveal">
+          <div class="foto-wrap">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Niels_Bohr.jpg" alt="Retrato de Niels Bohr" loading="lazy">
+            <span class="aba">1913</span>
+          </div>
+          <div class="corpo">
+            <span class="campo">Modelo atômico &amp; complementaridade</span>
+            <h3>Niels Bohr</h3>
+            <p class="anos">1885 – 1962</p>
+            <p class="desc">Propôs um modelo do átomo em que elétrons ocupam órbitas discretas de energia, explicando as linhas espectrais do hidrogênio. Mais tarde formulou o princípio da complementaridade, base da chamada "interpretação de Copenhague" da mecânica quântica.</p>
+          </div>
+        </article>
+
+        <article class="cartao reveal">
+          <div class="foto-wrap">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Louis_de_Broglie.jpg" alt="Retrato de Louis de Broglie" loading="lazy">
+            <span class="aba">1924</span>
+          </div>
+          <div class="corpo">
+            <span class="campo">Dualidade onda-partícula</span>
+            <h3>Louis de Broglie</h3>
+            <p class="anos">1892 – 1987</p>
+            <p class="desc">Em sua tese de doutorado, propôs que toda matéria — não apenas a luz — possui uma natureza ondulatória associada. Sua equação relaciona o momento de uma partícula ao comprimento de onda correspondente, ideia confirmada experimentalmente poucos anos depois.</p>
+          </div>
+        </article>
+
+        <article class="cartao reveal">
+          <div class="foto-wrap">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bundesarchiv_Bild183-R57262,_Werner_Heisenberg.jpg" alt="Retrato de Werner Heisenberg" loading="lazy">
+            <span class="aba">1925</span>
+          </div>
+          <div class="corpo">
+            <span class="campo">Mecânica matricial &amp; incerteza</span>
+            <h3>Werner Heisenberg</h3>
+            <p class="anos">1901 – 1976</p>
+            <p class="desc">Desenvolveu a primeira formulação matemática completa da mecânica quântica, usando matrizes. Em 1927 formulou o princípio da incerteza, que estabelece um limite fundamental à precisão com que certas grandezas podem ser conhecidas simultaneamente.</p>
+          </div>
+        </article>
+
+        <article class="cartao reveal">
+          <div class="foto-wrap">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Erwin_Schrödinger_(1933).jpg" alt="Retrato de Erwin Schrödinger" loading="lazy">
+            <span class="aba">1926</span>
+          </div>
+          <div class="corpo">
+            <span class="campo">Equação de onda</span>
+            <h3>Erwin Schrödinger</h3>
+            <p class="anos">1887 – 1961</p>
+            <p class="desc">Formulou a equação que descreve como a função de onda de um sistema quântico evolui no tempo — hoje conhecida como equação de Schrödinger. Também é autor do célebre experimento mental do "gato", criado para ilustrar os paradoxos da superposição.</p>
+          </div>
+        </article>
+
+        <article class="cartao reveal">
+          <div class="foto-wrap">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Paul_Dirac,_1933.jpg" alt="Retrato de Paul Dirac" loading="lazy">
+            <span class="aba">1928</span>
+          </div>
+          <div class="corpo">
+            <span class="campo">Equação relativística &amp; antimatéria</span>
+            <h3>Paul Dirac</h3>
+            <p class="anos">1902 – 1984</p>
+            <p class="desc">Unificou a mecânica quântica com a relatividade especial na equação que leva seu nome, prevendo a existência do pósitron — a antipartícula do elétron — anos antes de ela ser observada experimentalmente. Dividiu o Nobel de 1933 com Schrödinger.</p>
+          </div>
+        </article>
+
+        <article class="cartao reveal">
+          <div class="foto-wrap">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Richard_Feynman_1959.png" alt="Retrato de Richard Feynman" loading="lazy">
+            <span class="aba">1948</span>
+          </div>
+          <div class="corpo">
+            <span class="campo">Eletrodinâmica quântica</span>
+            <h3>Richard Feynman</h3>
+            <p class="anos">1918 – 1988</p>
+            <p class="desc">Criou os diagramas que levam seu nome, uma forma visual e intuitiva de calcular interações entre partículas. Seu trabalho em eletrodinâmica quântica lhe rendeu o Nobel de 1965, e seus livros e palestras o tornaram um dos maiores divulgadores de física do século XX.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="linha-topo">
+    <div class="container">
+      <h2 class="titulo-secao reveal">Vídeos</h2>
+      <p class="subtitulo-secao reveal">Duas produções para ver a dualidade onda-partícula e o experimento da dupla fenda em ação.</p>
+      <div class="videos">
+        <div class="video-card reveal">
+          <iframe src="https://www.youtube.com/embed/p-MNSLsjjdo" title="The Quantum Experiment that Broke Reality" frameborder="0" allowfullscreen loading="lazy"></iframe>
+          <h4>The Quantum Experiment that Broke Reality</h4>
+          <p>PBS Space Time</p>
+        </div>
+        <div class="video-card reveal">
+          <iframe src="https://www.youtube.com/embed/A9tKncAdlHQ" title="Double Slit Experiment explained!" frameborder="0" allowfullscreen loading="lazy"></iframe>
+          <h4>Double Slit Experiment Explained</h4>
+          <p>Jim Al-Khalili</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>Quanta · Um arquivo educativo sobre Física Quântica</p>
+    <p class="creditos">Desenvolvido por <strong>Robert Simão</strong></p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
